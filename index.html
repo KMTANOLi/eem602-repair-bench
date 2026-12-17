@@ -82,11 +82,11 @@
         <option value="ws://localhost:9001">Mosquitto on this PC (ws://localhost:9001)</option>
         <option value="custom">Custom…</option>
       </select>
-      <input id="url" style="margin-top:6px">
+      <input id="url" style="margin-top:6px" autocapitalize="off" autocorrect="off" spellcheck="false">
       <label>Topic root</label>
-      <input id="base" value="" placeholder="your secret topic, e.g. kmbench/abc123xyz">
+      <input id="base" value="" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="your secret topic, e.g. kmbench/abc123xyz">
       <label>Access code <span id="lockState" style="color:var(--dim)">(view only)</span></label>
-      <input id="code" type="password" placeholder="needed for START / ACK / library" autocomplete="off">
+      <input id="code" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="needed for START / ACK / library" autocomplete="off">
       <label style="display:flex;gap:6px;align-items:center"><input id="remember" type="checkbox" style="width:auto"> remember on this device</label>
       <button id="connectBtn">Connect</button>
     </section>
@@ -229,7 +229,8 @@ function log(text, cls){
 // ---------- MQTT
 function connect(){
   if(client){ try{ client.end(true); }catch(e){} }
-  BASE = $('base').value.trim().replace(/\/+$/,'');
+  $('base').value = $('base').value.trim().toLowerCase();
+  BASE = $('base').value.replace(/\/+$/,'');
   if(!BASE){ log('Enter your topic root first (it is in secrets.h / secrets_worker.txt)','l-trip'); return; }
   const url = $('url').value.trim();
   store.set('preset',$('preset').value); store.set('url',url); store.set('base',BASE);
