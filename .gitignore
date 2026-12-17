@@ -1,0 +1,5 @@
+# keep private values off GitHub
+firmware/**/secrets.h
+worker/secrets_worker.txt
+__pycache__/
+*.pyc
