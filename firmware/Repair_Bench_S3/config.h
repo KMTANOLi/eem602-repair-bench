@@ -39,6 +39,8 @@
 #define PIN_RELAY      4     // relay module IN (jumper on H = high-level trigger)
 #define PIN_INA_ALERT  5     // INA226 ALE (add 10k pull-up to 3V3)
 #define PIN_START_BTN  6     // push button to GND. Press while running = local stop
+#define PIN_LED_GREEN  17    // green LED + 200-220 ohm to GND: all good
+#define PIN_LED_RED    18    // red LED + 200-220 ohm to GND: warning (blinks) / tripped (steady)
 
 // ---------------- INA226 module ----------------------------------------------
 #define SHUNT_OHM      0.1f  // R100 resistor on the module

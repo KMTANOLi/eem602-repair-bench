@@ -133,6 +133,7 @@
       <button id="startBtn" class="go">▶ START RUN</button>
       <button id="ackBtn" class="ack">ACKNOWLEDGE WARNING</button>
       <button id="stopBtn" class="stop">■ EMERGENCY STOP</button>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--ink)"><input id="voice" type="checkbox" style="width:auto"> 🔊 Voice &amp; sound alerts on this device</label>
       <button id="resetGold" class="small">Clear golden baseline for this board</button>
       <div class="note">START sends the settings above, then starts the run. The bench button also starts a run, and stops one that is running.</div>
     </section>
@@ -362,6 +363,7 @@ function onMsg(topic, payload){
   if(t==='telemetry') onTele(d);
   else if(t==='frames') drawThermal(d);
   else if(t==='alerts') onAlert(d);
+  else if(t==='run_end' && d.outcome==='completed'){ tone([523,659,784],0.12); say('Run complete. No faults.'); log(`RUN END ${d.run_id}: COMPLETED at t=${d.t_end_s} s · ${d.cause}`,'l-end'); }
   else if(t==='run_end') log(`RUN END ${d.run_id}: ${String(d.outcome).toUpperCase()} at t=${d.t_end_s} s · ${d.cause}`, d.outcome==='tripped'?'l-trip':'l-end');
   else if(t==='status'){ $('devPill').className='pill '+(d.online?'ok':'bad');
       $('devPill').textContent = d.online ? `bench: online ${d.ip||''}${d.mlx_ok===false?' · NO CAMERA':''}${d.ina_ok===false?' · NO INA226':''}` : 'bench: offline'; }
@@ -374,6 +376,7 @@ function onMsg(topic, payload){
 function setV(id,v){ $(id).textContent=v; }
 function onTele(d){
   lastTele=d;
+  voiceTTL(d);
   if(!$('devPill').classList.contains('ok')){ $('devPill').className='pill ok'; $('devPill').textContent='bench: online'; }
   const st=d.state||'-';
   $('v_state').textContent=st; $('v_state').className='st-'+st;
@@ -387,7 +390,42 @@ function onTele(d){
   series.push({t:d.t_s, dt:d.max_delta_t_c, i:d.current_ma, lim:d.safe_delta_t_limit});
   drawChart();
 }
+// ---------- voice + sound alerts (browser speech + tones, no extra hardware)
+let audioCtx=null, spokenTTL={};
+$('voice').checked = store.get('voice','')==='1';
+$('voice').addEventListener('change', ()=>{
+  store.set('voice',$('voice').checked?'1':'');
+  if($('voice').checked){ ensureAudio(); say('Voice alerts on.'); }
+});
+function ensureAudio(){ try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); }catch(e){} }
+function tone(freqs, dur){
+  if(!$('voice').checked) return; ensureAudio(); if(!audioCtx) return;
+  let t=audioCtx.currentTime;
+  freqs.forEach(f=>{ const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type='square'; o.frequency.value=f; g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.25,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+dur+0.02); t+=dur+0.08; });
+}
+function say(text){
+  if(!$('voice').checked || !('speechSynthesis' in window)) return;
+  try{ const u=new SpeechSynthesisUtterance(text); u.rate=1.0; u.lang='en-GB'; speechSynthesis.speak(u); }catch(e){}
+}
+function shortCause(c){ c=String(c||''); const i=c.indexOf(':'); return (i>0?c.slice(0,i):c).toLowerCase().replace(/layer (\d)/,'layer $1,'); }
+function voiceAlert(d){
+  const board=d.board_id||'the board';
+  if(d.type==='warning'){ spokenTTL={}; tone([880,660,880],0.18);
+    const m=String(d.cause).match(/in (\d+) s/); say(`Warning. ${board} will reach its limit in ${m?m[1]:'a few'} seconds. Press acknowledge.`); }
+  else if(d.type==='trip'){ tone([988,740,988,740,988],0.22);
+    say(`Power cut. ${shortCause(d.cause)}, at ${d.t_s} seconds.`); }
+  else if(d.type==='ack'){ tone([660],0.12); say('Acknowledged.'); }
+  else if(d.type==='start'){ tone([523,784],0.12); }
+}
+function voiceTTL(d){
+  if(!d.state || !String(d.state).startsWith('WARNING') || d.time_to_limit_s==null) return;
+  [30,20,10,5].forEach(th=>{ if(d.time_to_limit_s<=th && !spokenTTL[th] && d.time_to_limit_s>th-5){ spokenTTL[th]=1; tone([880],0.1); say(`${th} seconds to limit.`); } });
+}
+
 function onAlert(d){
+  voiceAlert(d);
   const cls={trip:'l-trip',warning:'l-warning',ack:'l-ack'}[d.type]||'';
   log(`[${String(d.type).toUpperCase()}] ${d.cause}`, cls);
 }

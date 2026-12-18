@@ -111,6 +111,7 @@ String boardLabel();
 void relay(bool on);
 void led(uint8_t r, uint8_t g, uint8_t b);
 void showStateLed();
+void updateStatusLeds();
 void setupSensors();
 void armInaAlert();
 void netLoop();
@@ -147,6 +148,23 @@ void relay(bool on) { digitalWrite(PIN_RELAY, on ? HIGH : LOW); }
 
 void led(uint8_t r, uint8_t g, uint8_t b) { rgbLedWrite(RGB_BUILTIN, r, g, b); }
 
+// Green / red status LEDs on the bench (non-blocking, called every loop)
+//   green steady   = idle, connected, all good      green slow blink = idle, no cloud connection
+//   green 1 Hz     = test run in progress           red 1 Hz blink   = overheating warning, ACK needed
+//   red steady     = TRIPPED, power cut (until the next START)
+void updateStatusLeds() {
+  uint32_t ms = millis();
+  bool fast = (ms / 500) % 2, slow = (ms / 1000) % 2;   // camera reads block ~0.5 s, so keep blinks slow and even
+  bool g = false, r = false;
+  if (state == TRIPPED)                 r = true;
+  else if (state == RUNNING && warning) r = fast;
+  else if (state == RUNNING)            g = fast;
+  else if (mqtt.connected())            g = true;
+  else                                  g = slow;
+  digitalWrite(PIN_LED_GREEN, g ? HIGH : LOW);
+  digitalWrite(PIN_LED_RED, r ? HIGH : LOW);
+}
+
 void showStateLed() {
   if (state == RUNNING) { if (warning) led(25, 15, 0); else led(0, 25, 0); }
   else if (state == TRIPPED) led(30, 0, 0);
@@ -159,6 +177,10 @@ void setup() {
   pinMode(PIN_RELAY, OUTPUT);
   relay(false);                                     // safe state before anything else
   pinMode(PIN_START_BTN, INPUT_PULLUP);
+  pinMode(PIN_LED_GREEN, OUTPUT);
+  pinMode(PIN_LED_RED, OUTPUT);
+  digitalWrite(PIN_LED_GREEN, LOW);
+  digitalWrite(PIN_LED_RED, LOW);
   pinMode(PIN_INA_ALERT, INPUT_PULLUP);             // plus external 10k to 3V3
   Serial.begin(115200);
   uint32_t tw = millis();
@@ -221,6 +243,7 @@ void armInaAlert() {
 // ============================================================================
 void loop() {
   netLoop();
+  updateStatusLeds();
 
   // heartbeat on the Serial Monitor every 10 s when idle, so you can always see the state
   static uint32_t lastBeat = 0;
