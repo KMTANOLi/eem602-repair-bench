@@ -1,6 +1,0 @@
-paho-mqtt>=2.0
-numpy
-scipy
-matplotlib
-scikit-learn
-# optional, only if you still run InfluxDB:  influxdb-client

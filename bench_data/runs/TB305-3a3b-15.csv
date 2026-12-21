@@ -1,8 +1,0 @@
-time,board_id,run_id,run_mode,t_s,ambient_c,max_delta_t_c,dT_dt,current_ma,bus_v,time_to_limit_s,anomaly_score,hot_row,hot_col,state
-2026-12-19 09:00:18,TB305,TB305-3a3b-15,test,1,24.3,1.3,0.0,5.0,1.2,,,2,31,RUNNING
-2026-12-19 09:00:19,TB305,TB305-3a3b-15,test,2,26.1,2.0,0.0,5.0,1.19,,,3,30,RUNNING
-2026-12-19 09:00:20,TB305,TB305-3a3b-15,test,3,24.8,2.1,0.0,5.0,1.2,,,15,29,RUNNING
-2026-12-19 09:00:21,TB305,TB305-3a3b-15,test,4,24.4,3.1,0.36,5.0,1.2,,,21,30,RUNNING
-2026-12-19 09:00:22,TB305,TB305-3a3b-15,test,5,25.2,3.4,0.4,5.0,1.18,,,0,30,RUNNING
-2026-12-19 09:00:23,TB305,TB305-3a3b-15,test,6,24.1,1.7,0.29,5.0,1.2,,,12,30,RUNNING
-2026-12-19 09:00:24,TB305,TB305-3a3b-15,test,7,25.3,2.0,-0.02,5.0,1.18,,,16,31,RUNNING

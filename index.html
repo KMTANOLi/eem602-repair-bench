@@ -68,6 +68,8 @@
   .h2s{font:600 11px var(--mono);letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin:0}
   /* enlarge thermal / golden */
   .zbtn{width:auto;float:right;margin:-4px 0 0;padding:2px 8px;font:11px var(--mono);letter-spacing:0;text-transform:none;background:transparent;color:var(--amber);border-color:#4a442f}
+  .sbtn{width:auto;float:right;margin:-4px 6px 0 0;padding:2px 8px;font:11px var(--mono);letter-spacing:0;text-transform:none;background:transparent;color:var(--blue);border-color:#2c4660}
+  section.zoom .sbtn{font-size:13px;padding:4px 12px}
   #thermal,#golden{cursor:zoom-in}
   section.zoom{position:fixed;inset:0;z-index:100;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--bg);padding:16px 20px;overflow:auto}
   section.zoom .zbtn{font-size:13px;padding:4px 12px}
@@ -183,12 +185,12 @@
 
   <div class="right">
     <section id="thSec">
-      <h2>Thermal camera · ΔT <button class="zbtn" data-z="thSec" title="Enlarge">⤢ enlarge</button></h2>
+      <h2>Thermal camera · ΔT <button class="zbtn" data-z="thSec" title="Enlarge">⤢ enlarge</button><button class="sbtn" data-s="thermal" title="Save this frame as PNG">⬇ save</button></h2>
       <canvas id="thermal" width="640" height="480" title="Click to enlarge"></canvas>
       <div class="legend"><span id="thInfo">waiting for frames…</span></div>
     </section>
     <section id="gdSec">
-      <h2>Golden-board comparison <button class="zbtn" data-z="gdSec" title="Enlarge">⤢ enlarge</button></h2>
+      <h2>Golden comparison <button class="zbtn" data-z="gdSec" title="Enlarge">⤢ enlarge</button><button class="sbtn" data-s="golden" title="Save golden / current / difference image as PNG">⬇ save</button></h2>
       <img id="golden" alt="appears when bench_worker.py is running" title="Click to enlarge">
       <div id="zones" class="zones"></div>
     </section>
@@ -266,6 +268,20 @@ function toggleZoom(id){
 document.querySelectorAll('.zbtn').forEach(b=>b.onclick=()=>toggleZoom(b.dataset.z));
 $('thermal').onclick=()=>toggleZoom('thSec');
 $('golden').onclick=()=>toggleZoom('gdSec');
+// ---------- save thermal frame or golden comparison as PNG
+function stamp(){ const d=new Date(), z=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`; }
+function savePng(which){
+  const board=($('board').value||'board').replace(/[^A-Za-z0-9_-]/g,''), unit=($('unit').value||'').replace(/[^A-Za-z0-9_-]/g,'');
+  const tag=board+(unit?'_'+unit:'')+'_'+stamp();
+  let url;
+  if(which==='thermal'){ url=$('thermal').toDataURL('image/png'); }
+  else { const im=$('golden'); if(!im.src||!im.naturalWidth){ log('No golden comparison image yet: it appears during a test run once the board has 3 golden runs.','l-warning'); return; }
+         const c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext('2d').drawImage(im,0,0); url=c.toDataURL('image/png'); }
+  const a=document.createElement('a'); a.href=url; a.download=(which==='thermal'?'thermal_':'golden_compare_')+tag+'.png';
+  document.body.appendChild(a); a.click(); a.remove();
+  log('Saved '+a.download);
+}
+document.querySelectorAll('.sbtn').forEach(b=>b.onclick=e=>{ e.stopPropagation(); savePng(b.dataset.s); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('section.zoom').forEach(x=>toggleZoom(x.id)); });
 
 // ---------- access code: only sha256(code:trigger_id) is ever sent, never the code
