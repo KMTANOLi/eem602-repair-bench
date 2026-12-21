@@ -32,12 +32,3 @@ A repair bench that powers a circuit board under test, watches it with a 32×24 
 | 3 | PC worker | Isolation Forest trained on the board's golden runs sends TRIP |
 | 4 | edge | Time-to-limit prediction (first-order thermal model), cut if not acknowledged |
 
-## Folders
-- `index.html` — the dashboard (also served by GitHub Pages)
-- `firmware/Repair_Bench_S3` — bench firmware. Copy `secrets_example.h` to `secrets.h` and fill it in
-- `firmware/tests` — T1–T5 hardware test sketches
-- `worker` — `bench_worker.py`, `bench_emulator.py`, `make_report_plots.py`. Copy `secrets_worker_example.txt` to `secrets_worker.txt`
-- `bench_data` — logged runs, golden profiles, heat maps (snapshots pushed after test sessions)
-- `docs` — bring-up guide and wiring diagram
-
-`secrets.h` and `secrets_worker.txt` are excluded by `.gitignore`.
