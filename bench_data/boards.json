@@ -1,0 +1,9 @@
+{
+ "TB305": {
+  "name": "Training board TB-305",
+  "description": "2\u00d7100 \u03a9 healthy, 2\u00d710 \u03a9 fault via J",
+  "supply_v": 5,
+  "notes": "15cm",
+  "created": "2026-12-19 08:36:47"
+ }
+}

@@ -61,6 +61,19 @@
   .lib .x{background:none;border:none;color:var(--dim);width:auto;margin:0;padding:0 4px;font-size:14px}
   .lib .x:hover{color:var(--red)}
   details summary{cursor:pointer;color:var(--amber);font-size:13px;margin-top:8px}
+  /* control panel first and always reachable */
+  .left{align-self:start}
+  .ctrlbox{position:sticky;top:8px;z-index:5;border-color:#4a442f;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  .ctrlbox button{margin-top:6px}
+  .h2s{font:600 11px var(--mono);letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin:0}
+  /* enlarge thermal / golden */
+  .zbtn{width:auto;float:right;margin:-4px 0 0;padding:2px 8px;font:11px var(--mono);letter-spacing:0;text-transform:none;background:transparent;color:var(--amber);border-color:#4a442f}
+  #thermal,#golden{cursor:zoom-in}
+  section.zoom{position:fixed;inset:0;z-index:100;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--bg);padding:16px 20px;overflow:auto}
+  section.zoom .zbtn{font-size:13px;padding:4px 12px}
+  section.zoom #thermal{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 110px);aspect-ratio:4/3;margin:0 auto;cursor:zoom-out;flex:1 1 auto;object-fit:contain}
+  section.zoom #golden{width:100%;height:calc(100vh - 150px);min-height:0;object-fit:contain;margin:0;cursor:zoom-out;background:transparent;border:none}
+  section.zoom .legend,section.zoom .zones{font-size:14px;justify-content:center;text-align:center}
 </style>
 </head>
 <body>
@@ -74,37 +87,13 @@
 </header>
 <main>
   <div class="left">
-    <section>
-      <h2>Connection</h2>
-      <label>Broker (WebSocket)</label>
-      <select id="preset">
-        <option value="wss://broker.hivemq.com:8884/mqtt">HiveMQ public broker (needs internet)</option>
-        <option value="ws://localhost:9001">Mosquitto on this PC (ws://localhost:9001)</option>
-        <option value="custom">Custom…</option>
-      </select>
-      <input id="url" style="margin-top:6px" autocapitalize="off" autocorrect="off" spellcheck="false">
-      <label>Topic root</label>
-      <input id="base" value="" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="your secret topic, e.g. kmbench/abc123xyz">
-      <label>Access code <span id="lockState" style="color:var(--dim)">(view only)</span></label>
-      <input id="code" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="needed for START / ACK / library" autocomplete="off">
-      <label style="display:flex;gap:6px;align-items:center"><input id="remember" type="checkbox" style="width:auto"> remember on this device</label>
-      <button id="connectBtn">Connect</button>
-    </section>
-    <section>
-      <h2>PCB library</h2>
-      <div id="lib" class="lib"><div class="note">Waiting for bench_worker.py…</div></div>
-      <details id="addBox">
-        <summary>+ Add new PCB</summary>
-        <label>Board ID (short, no spaces)</label><input id="nb_id" placeholder="e.g. PSU-CTRL-V2">
-        <label>Name</label><input id="nb_name" placeholder="e.g. Power supply control card">
-        <label>Description</label><input id="nb_desc" placeholder="what it is / where it is used">
-        <div class="row2">
-          <div><label>Supply V</label><input id="nb_v" type="number" step="0.1" value="5"></div>
-          <div><label>Notes</label><input id="nb_notes" placeholder="camera height, jig…"></div>
-        </div>
-        <button id="nb_save" class="go">Save PCB</button>
-        <div class="note">Then select it, choose <b>Golden enrolment</b> and do 3 healthy runs.</div>
-      </details>
+    <section class="ctrlbox">
+      <h2>Control</h2>
+      <button id="startBtn" class="go">▶ START RUN</button>
+      <button id="ackBtn" class="ack">ACKNOWLEDGE WARNING</button>
+      <button id="stopBtn" class="stop">■ EMERGENCY STOP</button>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--ink)"><input id="voice" type="checkbox" style="width:auto"> 🔊 Voice &amp; sound alerts on this device</label>
+      <div class="note">START sends the board &amp; run settings below, then starts the run. The bench button also starts or stops a run.</div>
     </section>
     <section>
       <h2>Board &amp; run</h2>
@@ -127,15 +116,40 @@
       </div>
       <button id="loadProf" class="small">Use learned values from golden runs</button>
       <div id="profInfo" class="prof">No learned profile for this board yet.</div>
+      <button id="resetGold" class="small">Clear golden baseline for this board</button>
     </section>
     <section>
-      <h2>Control</h2>
-      <button id="startBtn" class="go">▶ START RUN</button>
-      <button id="ackBtn" class="ack">ACKNOWLEDGE WARNING</button>
-      <button id="stopBtn" class="stop">■ EMERGENCY STOP</button>
-      <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--ink)"><input id="voice" type="checkbox" style="width:auto"> 🔊 Voice &amp; sound alerts on this device</label>
-      <button id="resetGold" class="small">Clear golden baseline for this board</button>
-      <div class="note">START sends the settings above, then starts the run. The bench button also starts a run, and stops one that is running.</div>
+      <h2>PCB library</h2>
+      <div id="lib" class="lib"><div class="note">Waiting for bench_worker.py…</div></div>
+      <details id="addBox">
+        <summary>+ Add new PCB</summary>
+        <label>Board ID (short, no spaces)</label><input id="nb_id" placeholder="e.g. PSU-CTRL-V2">
+        <label>Name</label><input id="nb_name" placeholder="e.g. Power supply control card">
+        <label>Description</label><input id="nb_desc" placeholder="what it is / where it is used">
+        <div class="row2">
+          <div><label>Supply V</label><input id="nb_v" type="number" step="0.1" value="5"></div>
+          <div><label>Notes</label><input id="nb_notes" placeholder="camera height, jig…"></div>
+        </div>
+        <button id="nb_save" class="go">Save PCB</button>
+        <div class="note">Then select it, choose <b>Golden enrolment</b> and do 3 healthy runs.</div>
+      </details>
+    </section>
+    <section>
+      <details id="connBox" open><summary class="h2s">Connection</summary>
+      <label>Broker (WebSocket)</label>
+      <select id="preset">
+        <option value="wss://broker.hivemq.com:8884/mqtt">HiveMQ public broker (needs internet)</option>
+        <option value="ws://localhost:9001">Mosquitto on this PC (ws://localhost:9001)</option>
+        <option value="custom">Custom…</option>
+      </select>
+      <input id="url" style="margin-top:6px" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <label>Topic root</label>
+      <input id="base" value="" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="your secret topic, e.g. kmbench/abc123xyz">
+      <label>Access code <span id="lockState" style="color:var(--dim)">(view only)</span></label>
+      <input id="code" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="needed for START / ACK / library" autocomplete="off">
+      <label style="display:flex;gap:6px;align-items:center"><input id="remember" type="checkbox" style="width:auto"> remember on this device</label>
+      <button id="connectBtn">Connect</button>
+      </details>
     </section>
   </div>
 
@@ -168,14 +182,14 @@
   </div>
 
   <div class="right">
-    <section>
-      <h2>Thermal camera (ΔT above ambient)</h2>
-      <canvas id="thermal" width="320" height="240"></canvas>
+    <section id="thSec">
+      <h2>Thermal camera · ΔT <button class="zbtn" data-z="thSec" title="Enlarge">⤢ enlarge</button></h2>
+      <canvas id="thermal" width="640" height="480" title="Click to enlarge"></canvas>
       <div class="legend"><span id="thInfo">waiting for frames…</span></div>
     </section>
-    <section>
-      <h2>Golden-board comparison</h2>
-      <img id="golden" alt="appears when bench_worker.py is running">
+    <section id="gdSec">
+      <h2>Golden-board comparison <button class="zbtn" data-z="gdSec" title="Enlarge">⤢ enlarge</button></h2>
+      <img id="golden" alt="appears when bench_worker.py is running" title="Click to enlarge">
       <div id="zones" class="zones"></div>
     </section>
   </div>
@@ -237,12 +251,22 @@ function connect(){
   store.set('preset',$('preset').value); store.set('url',url); store.set('base',BASE);
   client = mqtt.connect(url, { clientId:'dash_'+Math.random().toString(16).slice(2,10), reconnectPeriod:3000, connectTimeout:8000, clean:true });
   client.on('connect', () => { $('brokerPill').className='pill ok'; $('brokerPill').textContent='broker: connected';
-                                client.subscribe(BASE+'/#'); log('Connected to '+url); });
+                                client.subscribe(BASE+'/#'); log('Connected to '+url); $('connBox').open=false; });
   client.on('close', () => { $('brokerPill').className='pill bad'; $('brokerPill').textContent='broker: offline'; });
   client.on('error', e => log('Broker error: '+e.message,'l-trip'));
   client.on('message', onMsg);
 }
 $('connectBtn').onclick = connect;
+// ---------- enlarge thermal / golden panels (Esc or click to close)
+function toggleZoom(id){
+  const sec=$(id), on=!sec.classList.contains('zoom');
+  document.querySelectorAll('section.zoom').forEach(x=>{ x.classList.remove('zoom'); x.querySelector('.zbtn').textContent='⤢ enlarge'; });
+  if(on){ sec.classList.add('zoom'); sec.querySelector('.zbtn').textContent='✕ close (Esc)'; }
+}
+document.querySelectorAll('.zbtn').forEach(b=>b.onclick=()=>toggleZoom(b.dataset.z));
+$('thermal').onclick=()=>toggleZoom('thSec');
+$('golden').onclick=()=>toggleZoom('gdSec');
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('section.zoom').forEach(x=>toggleZoom(x.id)); });
 
 // ---------- access code: only sha256(code:trigger_id) is ever sent, never the code
 function sha256(ascii){

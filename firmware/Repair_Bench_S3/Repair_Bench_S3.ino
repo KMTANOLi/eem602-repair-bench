@@ -454,6 +454,19 @@ void finishRun(const char* outcome, int layer, const String& cause) {
 // ============================================================================
 bool readSensors() {
   if (mlx.getFrame(frame) != 0) return false;               // blocks ~0.5 s at 4 Hz
+  // sanity filter: a corrupted I2C frame can report impossible temperatures (e.g. +700 C)
+  for (int i = 0; i < 768; i++) {
+    if (isnan(frame[i]) || frame[i] < -40.0f || frame[i] > 300.0f) return false;  // drop whole frame
+  }
+  // single dead/glitch pixel: much hotter than all 4 neighbours -> replace with neighbour mean
+  for (int i = 0; i < 768; i++) {
+    int r = i / 32, c = i % 32; float nMax = -1000, nSum = 0; int nN = 0;
+    if (r > 0)  { float v = frame[i - 32]; nMax = max(nMax, v); nSum += v; nN++; }
+    if (r < 23) { float v = frame[i + 32]; nMax = max(nMax, v); nSum += v; nN++; }
+    if (c > 0)  { float v = frame[i - 1];  nMax = max(nMax, v); nSum += v; nN++; }
+    if (c < 31) { float v = frame[i + 1];  nMax = max(nMax, v); nSum += v; nN++; }
+    if (frame[i] - nMax > 20.0f) frame[i] = nSum / nN;
+  }
   currentMa = ina.getCurrent_mA();
   busV      = ina.getBusVoltage_V();
   int hot = 0;

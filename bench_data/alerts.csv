@@ -1,0 +1,69 @@
+time,board_id,run_id,type,layer,t_s,cause
+2026-12-18 19:40:25,RES-LOAD-01,RES-LOAD-01-a6a1-01,start,0,0,"Run RES-LOAD-01-a6a1-01 started (healthy, 120 s) from dashboard"
+2026-12-18 19:40:54,RES-LOAD-01,RES-LOAD-01-a6a1-01,trip,0,28,LAYER 0 REMOTE CUTOFF: emergency stop from dashboard
+2026-12-19 07:36:49,TB305,TB305-3a3b-01,start,0,0,"Run TB305-3a3b-01 started (healthy, 120 s) from dashboard"
+2026-12-19 07:42:26,TB305,TB305-3a3b-02,start,0,0,"Run TB305-3a3b-02 started (healthy, 120 s) from dashboard"
+2026-12-19 07:48:03,TB305,TB305-3a3b-03,start,0,0,"Run TB305-3a3b-03 started (healthy, 120 s) from dashboard"
+2026-12-19 07:48:39,TB305,TB305-3a3b-03,warning,4,35,LAYER 4 WARNING: limit +40 C predicted in 13 s. Press ACK within 12 s
+2026-12-19 07:48:55,TB305,TB305-3a3b-03,ack,4,51,Technician ACKNOWLEDGED the warning at t=51 s
+2026-12-19 07:58:06,TB305,TB305-3a3b-04,start,0,0,"Run TB305-3a3b-04 started (healthy, 120 s) from dashboard"
+2026-12-19 07:58:18,TB305,TB305-3a3b-04,trip,1,11,"LAYER 1 HARDWARE OVER-CURRENT (INA226 ALERT): relay opened by interrupt, limit 150 mA"
+2026-12-19 07:59:12,TB305,TB305-3a3b-05,start,0,0,"Run TB305-3a3b-05 started (healthy, 120 s) from dashboard"
+2026-12-19 07:59:39,TB305,TB305-3a3b-05,trip,1,27,"LAYER 1 HARDWARE OVER-CURRENT (INA226 ALERT): relay opened by interrupt, limit 150 mA"
+2026-12-19 08:05:58,TB305,TB305-3a3b-06,start,0,0,"Run TB305-3a3b-06 started (healthy, 120 s) from dashboard"
+2026-12-19 08:06:48,TB305,TB305-3a3b-06,warning,4,50,LAYER 4 WARNING: limit +40 C predicted in 37 s. Press ACK within 12 s
+2026-12-19 08:07:08,TB305,TB305-3a3b-06,ack,4,69,Technician ACKNOWLEDGED the warning at t=69 s
+2026-12-19 08:21:26,TB305,TB305-3a3b-07,start,0,0,"Run TB305-3a3b-07 started (healthy, 120 s) from dashboard"
+2026-12-19 08:21:40,TB305,TB305-3a3b-07,warning,4,14,LAYER 4 WARNING: limit +40 C predicted in  0 s. Press ACK within 12 s
+2026-12-19 08:21:41,TB305,TB305-3a3b-07,trip,2,15,LAYER 2 FAST SURGE TRIP: rapid rise 84.35 C/s (limit 3.00)
+2026-12-19 08:29:29,TB305,TB305-3a3b-08,start,0,0,"Run TB305-3a3b-08 started (healthy, 120 s) from dashboard"
+2026-12-19 08:31:22,TB305,TB305-3a3b-08,warning,4,113,LAYER 4 WARNING: limit +40 C predicted in 18 s. Press ACK within 12 s
+2026-12-19 08:33:19,TB305,TB305-3a3b-09,start,0,0,"Run TB305-3a3b-09 started (healthy, 120 s) from dashboard"
+2026-12-19 08:35:03,TB305,TB305-3a3b-09,trip,0,104,LAYER 0 REMOTE CUTOFF: emergency stop from dashboard
+2026-12-19 08:36:55,TB305,TB305-3a3b-10,start,0,0,"Run TB305-3a3b-10 started (healthy, 120 s) from dashboard"
+2026-12-19 08:42:03,TB305,TB305-3a3b-11,start,0,0,"Run TB305-3a3b-11 started (healthy, 120 s) from dashboard"
+2026-12-19 08:47:19,TB305,TB305-3a3b-12,start,0,0,"Run TB305-3a3b-12 started (healthy, 120 s) from dashboard"
+2026-12-19 08:52:50,TB305,TB305-3a3b-13,start,0,0,"Run TB305-3a3b-13 started (test, 120 s) from dashboard"
+2026-12-19 08:58:58,TB305,TB305-3a3b-14,start,0,0,"Run TB305-3a3b-14 started (test, 120 s) from dashboard"
+2026-12-19 08:59:18,TB305,TB305-3a3b-14,trip,0,19,LAYER 0 REMOTE CUTOFF: emergency stop from dashboard
+2026-12-19 09:00:17,TB305,TB305-3a3b-15,start,0,0,"Run TB305-3a3b-15 started (test, 120 s) from dashboard"
+2026-12-19 09:00:24,TB305,TB305-3a3b-15,trip,0,7,LAYER 0 REMOTE CUTOFF: emergency stop from dashboard
+2026-12-19 09:02:45,TB305,TB305-cffa-01,start,0,0,"Run TB305-cffa-01 started (test, 120 s) from dashboard"
+2026-12-19 09:03:38,TB305,TB305-cffa-01,warning,4,53,LAYER 4 WARNING: limit +24 C predicted in  6 s. Press ACK within 12 s
+2026-12-19 09:03:39,TB305,TB305-cffa-01,trip,2,54,LAYER 2 FAST SURGE TRIP: rapid rise 3.33 C/s (limit 1.40)
+2026-12-19 09:09:38,TB305,TB305-cffa-02,start,0,0,"Run TB305-cffa-02 started (test, 120 s) from dashboard"
+2026-12-19 09:11:21,TB305,TB305-cffa-02,warning,4,103,LAYER 4 WARNING: limit +24 C predicted in 22 s. Press ACK within 12 s
+2026-12-19 09:12:44,TB305,TB305-cffa-03,start,0,0,"Run TB305-cffa-03 started (test, 120 s) from dashboard"
+2026-12-19 09:12:58,TB305,TB305-cffa-03,trip,0,13,LAYER 0 REMOTE CUTOFF: emergency stop from dashboard
+2026-12-19 09:14:29,TB305,TB305-cffa-04,start,0,0,"Run TB305-cffa-04 started (test, 120 s) from dashboard"
+2026-12-19 09:18:11,TB305,TB305-cffa-05,start,0,0,"Run TB305-cffa-05 started (test, 120 s) from dashboard"
+2026-12-19 09:18:54,TB305,TB305-cffa-05,trip,0,42,LAYER 0 REMOTE CUTOFF: emergency stop from dashboard
+2026-12-19 09:19:48,TB305,TB305-cffa-06,start,0,0,"Run TB305-cffa-06 started (test, 120 s) from dashboard"
+2026-12-19 09:21:40,TB305,TB305-cffa-06,trip,1,111,"LAYER 1 HARDWARE OVER-CURRENT (INA226 ALERT): relay opened by interrupt, limit 82 mA"
+2026-12-19 09:23:15,TB305,TB305-cffa-07,start,0,0,"Run TB305-cffa-07 started (test, 120 s) from dashboard"
+2026-12-19 09:24:38,TB305,TB305-1c81-01,start,0,0,"Run TB305-1c81-01 started (test, 120 s) from dashboard"
+2026-12-19 09:24:49,TB305,TB305-1c81-01,trip,0,10,LAYER 0 REMOTE CUTOFF: emergency stop from dashboard
+2026-12-19 09:28:01,RES-LOAD-01,,info,0,0,Refused settings: command too old (check the PC clock)
+2026-12-19 09:28:11,RES-LOAD-01,,info,0,0,Refused settings: command too old (check the PC clock)
+2026-12-19 09:32:04,TB305,TB305-95bc-01,start,0,0,"Run TB305-95bc-01 started (test, 120 s) from dashboard"
+2026-12-19 09:32:20,TB305,TB305-95bc-01,trip,0,15,LAYER 0 REMOTE CUTOFF: emergency stop from dashboard
+2026-12-19 09:43:55,TB305,TB305-95bc-02,start,0,0,"Run TB305-95bc-02 started (test, 120 s) from dashboard"
+2026-12-19 09:45:55,TB305,TB305-95bc-02,trip,0,119,LAYER 0 REMOTE CUTOFF: emergency stop from dashboard
+2026-12-19 09:55:11,TB305,TB305-0e22-01,start,0,0,"Run TB305-0e22-01 started (test, 120 s) from dashboard"
+2026-12-19 09:55:29,TB305,TB305-0e22-01,trip,0,17,LAYER 0 REMOTE CUTOFF: emergency stop from dashboard
+2026-12-19 09:55:39,TB305,TB305-0e22-02,start,0,0,"Run TB305-0e22-02 started (test, 120 s) from dashboard"
+2026-12-19 09:56:21,TB305,TB305-0e22-02,trip,1,40,"LAYER 1 HARDWARE OVER-CURRENT (INA226 ALERT): relay opened by interrupt, limit 82 mA"
+2026-12-19 09:57:01,TB305,TB305-0e22-03,start,0,0,"Run TB305-0e22-03 started (test, 120 s) from dashboard"
+2026-12-19 09:57:29,TB305,TB305-0e22-03,trip,1,28,"LAYER 1 HARDWARE OVER-CURRENT (INA226 ALERT): relay opened by interrupt, limit 82 mA"
+2026-12-19 10:02:13,TB305,TB305-0e22-04,start,0,0,"Run TB305-0e22-04 started (test, 120 s) from dashboard"
+2026-12-19 10:02:40,TB305,TB305-0e22-04,trip,2,26,LAYER 2 CURRENT SURGE TRIP: +205 mA in one second
+2026-12-19 10:14:57,RES-LOAD-01,,info,0,0,Refused settings: command too old (check the PC clock)
+2026-12-19 10:18:46,RES-LOAD-01,,info,0,0,Refused settings: command too old (check the PC clock)
+2026-12-19 10:24:29,RES-LOAD-01,,info,0,0,Refused settings: command too old (check the PC clock)
+2026-12-19 10:32:51,TB305,TB305-8c1a-01,start,0,0,"Run TB305-8c1a-01 started (test, 120 s) from dashboard"
+2026-12-19 10:33:07,TB305,TB305-8c1a-01,trip,0,16,LAYER 0 REMOTE CUTOFF: emergency stop from dashboard
+2026-12-19 10:33:19,TB305,TB305-8c1a-02,start,0,0,"Run TB305-8c1a-02 started (test, 120 s) from dashboard"
+2026-12-19 10:35:00,TB305,TB305-8c1a-02,warning,4,101,LAYER 4 WARNING: limit +24 C predicted in 10 s. Press ACK within 12 s
+2026-12-19 10:41:13,TB305,TB305-8c1a-03,start,0,0,"Run TB305-8c1a-03 started (test, 120 s) from dashboard"
+2026-12-19 10:41:49,TB305,TB305-8c1a-03,warning,4,36,LAYER 4 WARNING: limit +24 C predicted in 22 s. Press ACK within 12 s
+2026-12-19 10:41:52,TB305,TB305-8c1a-03,trip,2,38,LAYER 2 FAST SURGE TRIP: rapid rise 2.49 C/s (limit 1.40)
